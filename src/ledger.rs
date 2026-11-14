@@ -58,7 +58,7 @@ pub fn newest(root: &Path) -> Option<PathBuf> {
         .filter(|entry| entry.path().extension().is_some_and(|e| e == "jsonl"))
         .filter_map(|entry| Some((entry.metadata().ok()?.modified().ok()?, entry.path())))
         .collect();
-    sessions.sort_by(|a, b| a.0.cmp(&b.0));
+    sessions.sort_by_key(|a| a.0);
     sessions.pop().map(|(_, path)| path)
 }
 

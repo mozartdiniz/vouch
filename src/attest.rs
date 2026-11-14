@@ -583,12 +583,10 @@ pub fn ledger_scalars(entries: &[Json], include_inputs: bool) -> BTreeMap<String
                 }
             }
         }
-        if include_inputs {
-            if let Some(input) = entry.get("input") {
-                for (key, value) in crate::ledger::scalars(input, "input") {
-                    if let Some(number) = value.as_f64() {
-                        out.insert(format!("{i}:{key}"), number);
-                    }
+        if include_inputs && let Some(input) = entry.get("input") {
+            for (key, value) in crate::ledger::scalars(input, "input") {
+                if let Some(number) = value.as_f64() {
+                    out.insert(format!("{i}:{key}"), number);
                 }
             }
         }

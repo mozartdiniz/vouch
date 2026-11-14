@@ -170,16 +170,16 @@ fn number(n: &serde_json::Number, schema: Option<&Json>) -> Cel {
         if let Some(i) = n.as_i64() {
             return Cel::Int(i);
         }
-        if let Some(f) = n.as_f64() {
-            if f.fract() == 0.0 && f >= i64::MIN as f64 && f <= i64::MAX as f64 {
-                return Cel::Int(f as i64);
-            }
+        if let Some(f) = n.as_f64()
+            && f.fract() == 0.0
+            && f >= i64::MIN as f64
+            && f <= i64::MAX as f64
+        {
+            return Cel::Int(f as i64);
         }
     }
-    if declared.contains(&"number") {
-        if let Some(f) = n.as_f64() {
-            return Cel::Float(f);
-        }
+    if declared.contains(&"number") && let Some(f) = n.as_f64() {
+        return Cel::Float(f);
     }
 
     // Undeclared: fall back to the shape of the literal. Reached only for fields the schema
